@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor's Tap Game - Support ND1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; text-align: center; padding: 20px; min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .game-box { 
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            border-radius: 20px; padding: 30px; max-width: 400px; margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        h1 { font-size: 28px; margin-bottom: 10px; }
+        .subtitle { opacity: 0.9; margin-bottom: 25px; font-size: 14px; }
+        #score { font-size: 72px; font-weight: 800; margin: 20px 0; text-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+        #tapBtn { 
+            background: #ff6b6b; color: white; border: none; border-radius: 50%;
+            width: 150px; height: 150px; font-size: 24px; font-weight: bold;
+            cursor: pointer; box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+            transition: transform 0.1s; margin: 20px auto;
+        }
+        #tapBtn:active { transform: scale(0.95); }
+        .donate-section { 
+            background: rgba(0,0,0,0.2); border-radius: 15px; 
+            padding: 20px; margin-top: 30px; 
+        }
+        .donate-btn { 
+            background: #00c851; color: white; border: none; 
+            padding: 15px 30px; border-radius: 50px; font-size: 18px; 
+            font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(0,200,81,0.4);
+        }
+        .opay { font-size: 12px; opacity: 0.8; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="game-box">
+        <h1>⚡ Tap Master ⚡</h1>
+        <p class="subtitle">Victor Joseph | ND1 Cyber Sec, Ilaro Poly</p>
+        
+        <div id="score">0</div>
+        <button id="tapBtn" onclick="tap()">TAP!</button>
+        <p>Beat my high score: 100 taps</p>
+
+        <div class="donate-section">
+            <h3>Support Victor's ND1 Journey 🙏</h3>
+            <p>Help me buy data + textbooks for Cyber Security</p>
+            <button class="donate-btn" onclick="donate()">
+                Support with ₦500
+            </button>
+            <p class="opay">Opay: 8101207809 | Victor Joseph</p>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        function tap() {
+            score++;
+            document.getElementById('score').innerText = score;
+            if (score % 10 === 0) {
+                navigator.vibrate && navigator.vibrate(50);
+            }
+        }
+        
+        function donate() {
+            const msg = `Hi Victor! Saw your Tap Master game. Sending ₦500 support to Opay 8101207809. Keep building! 🔥`;
+            const url = `https://wa.me/2348101207809?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
